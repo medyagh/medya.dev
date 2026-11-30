@@ -40,6 +40,12 @@ The site is configured with an Astro Content Collection for the blog. Writing a 
 
 ---
 
+## Sharing achievements
+
+Select an achievement and use **Copy link** to share its focused view. Each achievement's `id` (or `Id` in `src/data/parsed_excel.json`) forms its permanent URL fragment, so keep existing IDs unchanged when editing titles or details. Give new achievements a unique, URL-safe ID.
+
+---
+
 ## 🌐 How to Deploy to GitHub Pages (Free Hosting)
 
 This Astro site is fully configured for static export (`output: "static"`). GitHub Pages is the perfect free host for it.

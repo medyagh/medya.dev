@@ -18,60 +18,57 @@ import { withBase } from '../utils/paths';
       <h2>Open Source & Industry</h2>
       <div class="cards-grid">
         {featuredAchievements.map((achievement) => (
-          <article class="card glass-panel">
+          <article class="card glass-panel" id={`award-${achievement.id}`}>
             <div class="card-header">
-              <h3>{achievement.title}</h3>
+              <h3><a class="card-title-link" href={`#award-${achievement.id}`}>{achievement.title}</a></h3>
               <span class="badge">{achievement.organization}</span>
             </div>
-            <a
-              href={achievement.imageLink ?? withBase(achievement.image)}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="card-image-link"
-              aria-label={achievement.imageLinkLabel}
-            >
+            <div class="card-image-wrap">
               <img
                 src={withBase(achievement.image)}
                 alt={achievement.imageAlt}
-                class="card-image"
+                class:list={['card-image', { 'card-image-contained': achievement.imageFit === 'contain' }]}
                 loading="lazy"
               />
-            </a>
+            </div>
             {achievement.date && <p class="date">{achievement.date}</p>}
             <p class="description">{achievement.description}</p>
             <a href={achievement.link} target="_blank" rel="noopener noreferrer" class="link-btn">{achievement.linkLabel} ↗</a>
           </article>
         ))}
         {externalAwards.map((award) => (
-          <div class="card glass-panel">
+          <article class="card glass-panel" id={`award-${award.Id}`}>
             <div class="card-header">
-              <h3>{award.Name}</h3>
+              <h3><a class="card-title-link" href={`#award-${award.Id}`}>{award.Name}</a></h3>
               <span class="badge">{award.Entity || 'Global'}</span>
             </div>
             {award.Image && (
-              <a
-                href={award.Link}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="card-image-link"
-                aria-label={`Read about ${award.Name}`}
-              >
+              <div class="card-image-wrap">
                 <img
                   src={withBase(award.Image)}
-                  alt={`${award.Name} badge`}
-                  class="card-image"
+                  alt={award.ImageAlt ?? `${award.Name} badge`}
+                  class:list={['card-image', { 'card-image-contain': award.ImageFit === 'contain' }]}
                   loading="lazy"
                 />
-              </a>
+              </div>
             )}
-            <p class="date">{award.Date && String(award.Date).substring(0, 10)}</p>
+            <p class="date">{award.Date && String(award.Date).replace(/^(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}$/, '$1')}</p>
+            {award.Images && (
+              <div class="evidence-images">
+                {award.Images.map((image) => (
+                  <img src={withBase(image.src)} alt={image.alt} loading="lazy" />
+                ))}
+              </div>
+              
+            )}
+            {award.Description && <p class="description">{award.Description}</p>}
             {award.Link && award.Link.startsWith('http') && (
               <a href={award.Link} target="_blank" rel="noopener noreferrer" class="link-btn">View Evidence ↗</a>
             )}
             {award.Link && award.Link.startsWith('/') && (
               <a href={withBase(award.Link)} target="_blank" rel="noopener noreferrer" class="link-btn">View Evidence ↗</a>
             )}
-          </div>
+          </article>
         ))}
       </div>
     </section>
@@ -80,20 +77,95 @@ import { withBase } from '../utils/paths';
       <h2>Google Awards</h2>
       <div class="cards-grid">
         {internalAwards.map((award) => (
-          <div class="card glass-panel">
+          <article class="card glass-panel" id={`award-${award.Id}`}>
             <div class="card-header">
-              <h3>{award['Award / Recognition']}</h3>
+              <h3><a class="card-title-link" href={`#award-${award.Id}`}>{award['Award / Recognition']}</a></h3>
               <span class="badge internal">{award.Type}</span>
             </div>
             <p class="date">{award.Date && String(award.Date).substring(0, 10)}</p>
             <p class="description">{award['What It Recognized']}</p>
             <p class="meta">Given by: {award['Given By']} ({award['Their Role']})</p>
-          </div>
+          </article>
         ))}
       </div>
     </section>
   </div>
+
+  <dialog class="award-dialog" aria-label="Award details">
+    <button class="dialog-close" type="button" aria-label="Close award details">×</button>
+    <div class="dialog-content"></div>
+    <div class="dialog-share">
+      <button class="copy-link" type="button">Copy link</button>
+      <span class="copy-status" role="status"></span>
+    </div>
+  </dialog>
 </Layout>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.award-dialog');
+  const content = dialog?.querySelector<HTMLElement>('.dialog-content');
+  const closeButton = dialog?.querySelector<HTMLButtonElement>('.dialog-close');
+  const copyButton = dialog?.querySelector<HTMLButtonElement>('.copy-link');
+  const copyStatus = dialog?.querySelector<HTMLElement>('.copy-status');
+
+  if (dialog && content && closeButton && copyButton && copyStatus) {
+    const showFromUrl = () => {
+      const id = window.location.hash.slice(1);
+      const card = id.startsWith('award-') ? document.getElementById(id) : null;
+      if (!card?.classList.contains('card')) {
+        if (dialog.open) dialog.close();
+        return;
+      }
+
+      const copy = card.cloneNode(true);
+      if (!(copy instanceof HTMLElement)) return;
+      copy.removeAttribute('id');
+      const titleLink = copy.querySelector<HTMLAnchorElement>('.card-title-link');
+      if (titleLink) titleLink.replaceWith(document.createTextNode(titleLink.textContent ?? ''));
+      content.replaceChildren(copy);
+      dialog.setAttribute('aria-label', card.querySelector('h3')?.textContent?.trim() || 'Award details');
+      copyStatus.textContent = '';
+      if (!dialog.open) {
+        dialog.showModal();
+        document.body.classList.add('award-dialog-open');
+        closeButton.focus();
+      }
+    };
+
+    document.querySelectorAll<HTMLAnchorElement>('.card-title-link').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        history.pushState(null, '', link.hash);
+        showFromUrl();
+      });
+    });
+
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      document.body.classList.remove('award-dialog-open');
+      if (window.location.hash.startsWith('#award-')) {
+        history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+      }
+    });
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyStatus.textContent = 'Link copied';
+      } catch {
+        copyStatus.textContent = 'Could not copy. Copy the URL from your browser instead.';
+      }
+    });
+    window.addEventListener('popstate', showFromUrl);
+    window.addEventListener('hashchange', showFromUrl);
+    showFromUrl();
+  }
+</script>
 
 <style>
   .page-header {
@@ -123,16 +195,11 @@ import { withBase } from '../utils/paths';
     margin-bottom: 5rem;
   }
 
-  .card-image-link {
+  .card-image-wrap {
     display: block;
     margin-bottom: 1rem;
     border-radius: 10px;
     overflow: hidden;
-    transition: transform var(--transition-smooth);
-  }
-
-  .card-image-link:hover {
-    transform: translateY(-3px);
   }
 
   .card-image {
@@ -142,6 +209,36 @@ import { withBase } from '../utils/paths';
     object-fit: cover;
     object-position: top;
     border-radius: 10px;
+  }
+
+  .card-image-contain {
+    height: 160px;
+  }
+
+  .card-image-contain,
+  .card-image-contained {
+    object-fit: contain;
+    background: var(--bg-color);
+  }
+
+  .evidence-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .evidence-images img {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    background: var(--bg-color);
+    border-radius: 8px;
+  }
+
+  .evidence-images img:only-child {
+    grid-column: 1 / -1;
   }
 
   .achievements-section h2 {
@@ -169,6 +266,7 @@ import { withBase } from '../utils/paths';
   }
 
   .card {
+    position: relative;
     padding: 2rem;
     display: flex;
     flex-direction: column;
@@ -192,6 +290,22 @@ import { withBase } from '../utils/paths';
   .card h3 {
     font-size: 1.25rem;
     margin: 0;
+  }
+
+  .card-title-link {
+    color: inherit;
+  }
+
+  .card-title-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .card-title-link:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 4px;
+    border-radius: 2px;
   }
 
   .badge {
@@ -243,8 +357,122 @@ import { withBase } from '../utils/paths';
 
   .link-btn {
     display: inline-block;
-    margin-top: auto;
+    position: relative;
+    z-index: 1;
+    margin-top: 0.5rem;
     font-weight: 600;
     font-size: 0.9rem;
+  }
+
+  .commit-link {
+    margin: 0 0 1rem;
+  }
+
+  .award-dialog {
+    width: min(42rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.28);
+    overflow-y: auto;
+    animation: focus-award 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .award-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.65);
+  }
+
+  :global(body.award-dialog-open) {
+    overflow: hidden;
+  }
+
+  .dialog-content .card {
+    height: auto;
+    padding: 3.5rem 2rem 1rem;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    transform: none;
+  }
+
+  .dialog-content .card-image {
+    height: auto;
+    max-height: 45vh;
+    object-fit: contain;
+    background: var(--bg-color);
+  }
+
+  .dialog-content .evidence-images {
+    grid-template-columns: 1fr;
+  }
+
+  .dialog-content .evidence-images img {
+    height: auto;
+  }
+
+  .dialog-close {
+    position: absolute;
+    z-index: 2;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .dialog-share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 2rem 2rem;
+  }
+
+  .copy-link {
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .copy-link:hover, .dialog-close:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-hover);
+  }
+
+  .copy-link:focus-visible, .dialog-close:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+  }
+
+  .copy-status {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+  }
+
+  @keyframes focus-award {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .award-dialog { animation: none; }
   }
 </style>
