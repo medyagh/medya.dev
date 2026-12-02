@@ -7,9 +7,10 @@ import { withBase } from '../utils/paths';
 interface Props {
 	title: string;
 	description?: string;
+	compactHeader?: boolean;
 }
 
-const { title, description = "Medya Ghazizadeh - Technical Lead & Kubernetes Core Contributor" } = Astro.props;
+const { title, description = "Medya Ghazizadeh - Technical Lead & Kubernetes Core Contributor", compactHeader = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -46,9 +47,15 @@ const { title, description = "Medya Ghazizadeh - Technical Lead & Kubernetes Cor
 	</head>
 	<body>
 		<Navbar />
-		<main class="page-content">
+		<main class:list={['page-content', { 'compact-header': compactHeader }]}>
 			<slot />
 		</main>
 		<ConsentBanner />
 	</body>
 </html>
+
+<style>
+	.compact-header {
+		padding-top: calc(var(--nav-height) + 1.5rem);
+	}
+</style>

@@ -4,7 +4,7 @@ import { achievementCount } from '../data/achievements';
 import { withBase } from '../utils/paths';
 ---
 
-<Layout title="Home">
+<Layout title="Home" compactHeader>
   <div class="container hero-section">
     <section class="cover-section" aria-labelledby="profile-name">
       <div class="cover-banner">
@@ -16,10 +16,12 @@ import { withBase } from '../utils/paths';
         />
         <div class="cover-gradient" aria-hidden="true"></div>
       </div>
-      <img src={withBase('/profile_pic.jpeg')} alt="Medya Ghazizadeh" class="cover-avatar" />
-      <div class="cover-text">
-        <h1 id="profile-name" class="text-gradient">Medya Ghazizadeh</h1>
-        <p class="subtitle">Technical Lead / Manager</p>
+      <div class="profile-row">
+        <img src={withBase('/profile_pic.jpeg')} alt="Medya Ghazizadeh" class="cover-avatar" />
+        <div class="cover-text">
+          <h1 id="profile-name" class="text-gradient">Medya Ghazizadeh</h1>
+          <p class="subtitle">Technical Lead / Manager</p>
+        </div>
       </div>
     </section>
 
@@ -45,7 +47,10 @@ import { withBase } from '../utils/paths';
 
       <div class="bio-section">
         <p>
-          <a href={withBase('/achievements')}>Top 4 Contributor</a> to Kubernetes in 2025, with ~9 years experience at Google in technical lead and managerial roles.
+          10 years contributing to CNCF projects, with <a href={withBase('/achievements#award-cncf-contributor-card')}>7,500 contributions across 36 projects</a>.
+        </p>
+        <p>
+          <a href={withBase('/achievements#award-kubernetes-top-contributor-2025')}>Top 4 Contributor</a> to Kubernetes in 2025, with ~9 years experience at Google in technical lead and managerial roles.
         </p>
         <p>
           Author/Maintainer of multiple popular <a href={withBase('/projects')}>open-source projects</a>, including minikube.
@@ -58,6 +63,7 @@ import { withBase } from '../utils/paths';
       <div class="action-buttons">
         <a href={withBase('/achievements')} class="btn btn-primary">View Achievements</a>
         <a href={withBase('/talks')} class="btn btn-outline">Watch Talks</a>
+        <a href={withBase('/projects')} class="btn btn-outline">Checkout Projects</a>
       </div>
     </div>
   </div>
@@ -65,17 +71,18 @@ import { withBase } from '../utils/paths';
 
 <style>
   .hero-section {
+    --content-inset: 1rem;
     padding-inline: clamp(1rem, 4vw, 2rem);
   }
 
   .cover-section {
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
   }
 
   .cover-banner {
     position: relative;
-    height: 200px;
-    border-radius: 24px;
+    height: clamp(150px, 20vw, 220px);
+    border-radius: 20px;
     overflow: hidden;
   }
 
@@ -83,91 +90,138 @@ import { withBase } from '../utils/paths';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: left center;
+    object-position: left 35%;
     display: block;
   }
 
   .cover-gradient {
     position: absolute;
     inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: inherit;
     background: linear-gradient(180deg, rgba(2, 6, 23, 0) 45%, rgba(2, 6, 23, 0.55) 100%);
+    pointer-events: none;
+  }
+
+  .profile-row {
+    --avatar-overlap: 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    position: relative;
+    margin-top: calc(-1 * var(--avatar-overlap));
+    padding-inline: var(--content-inset);
   }
 
   .cover-avatar {
     display: block;
-    width: 90px;
-    height: 90px;
-    margin: -45px 0 0 1.5rem;
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
     object-fit: cover;
     border: 4px solid var(--bg-color);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    position: relative;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
   }
 
   .cover-text {
-    padding: 1rem 1.5rem 0;
+    min-width: 0;
+    padding-top: calc(var(--avatar-overlap) + 0.5rem);
   }
 
   .cover-text h1 {
     margin-bottom: 0.25rem;
-    font-size: clamp(1.75rem, 4vw, 3rem);
+    font-size: clamp(1.5rem, 3vw, 2.125rem);
+    line-height: 1.15;
   }
 
   .subtitle {
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--text-secondary);
   }
 
   .hero-details {
-    padding-inline: 1.5rem;
+    padding-inline: var(--content-inset);
   }
 
   @media (min-width: 768px) {
-    .cover-banner {
-      height: 320px;
+    .hero-section {
+      --content-inset: 2rem;
+    }
+
+    .profile-row {
+      --avatar-overlap: 1.5rem;
+      gap: 1rem;
     }
 
     .cover-avatar {
-      width: 130px;
-      height: 130px;
-      margin: -65px 0 0 2rem;
-      border-width: 5px;
-    }
-
-    .cover-text {
-      padding: 1.25rem 2rem 0;
-    }
-
-    .hero-details {
-      padding-inline: 2rem;
+      width: 88px;
+      height: 88px;
     }
   }
 
   .stats-grid {
+    --stat-gap: 1rem;
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 1rem;
-    padding-block: 1.5rem;
-    margin-bottom: 2rem;
-    border-block: 1px solid var(--border-color);
+    gap: var(--stat-gap);
+    padding-block: 1rem;
+    margin-bottom: 1.5rem;
+    border-block: 1px solid transparent;
+  }
+
+  .stats-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(-1 * var(--content-inset));
+    z-index: -1;
+    border: 1px solid rgba(2, 132, 199, 0.12);
+    border-radius: 16px;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.95), rgba(239, 248, 255, 0.85));
+    box-shadow: 0 8px 28px -22px rgba(15, 23, 42, 0.2);
+    pointer-events: none;
   }
 
   @media (min-width: 768px) {
     .stats-grid {
+      --stat-gap: 1.5rem;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.5rem;
     }
   }
 
   .stat-item {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
   }
 
+  .stat-item::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.25rem;
+    inset-inline-start: calc(var(--stat-gap) / -2);
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(2, 132, 199, 0.16), transparent);
+    pointer-events: none;
+    display: none;
+  }
+
+  .stat-item:nth-child(even)::before {
+    display: block;
+  }
+
+  @media (min-width: 768px) {
+    .stat-item + .stat-item::before {
+      display: block;
+    }
+  }
+
   .stat-value {
     font-size: 1.5rem;
+    line-height: 1.2;
     font-weight: 700;
     color: var(--accent-color);
   }
@@ -181,11 +235,13 @@ import { withBase } from '../utils/paths';
 
   .bio-section {
     max-width: 75ch;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
   }
 
   .bio-section p {
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 2px solid var(--accent-color);
     color: var(--text-secondary);
     font-size: 1.05rem;
     line-height: 1.7;
