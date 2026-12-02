@@ -2,15 +2,24 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import Seo from '../components/Seo.astro';
 import { withBase } from '../utils/paths';
 
 interface Props {
 	title: string;
 	description?: string;
 	compactHeader?: boolean;
+	publishedTime?: string;
+	noindex?: boolean;
 }
 
-const { title, description = "Medya Ghazizadeh - Technical Lead & Kubernetes Core Contributor", compactHeader = false } = Astro.props;
+const {
+	title,
+	description = 'Medya Ghazizadeh, Kubernetes contributor, minikube maintainer, and technical lead. Explore open-source projects, achievements, and conference talks.',
+	compactHeader = false,
+	publishedTime,
+	noindex = false,
+} = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -19,8 +28,7 @@ const { title, description = "Medya Ghazizadeh - Technical Lead & Kubernetes Cor
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 		<meta name="generator" content={Astro.generator} />
-		<title>{title} | Medya Ghazizadeh</title>
-		<meta name="description" content={description} />
+		<Seo title={title} description={description} publishedTime={publishedTime} noindex={noindex} />
 
 		<!-- Google tag (gtag.js) -->
 		<script is:inline type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-9J245YFKM8"></script>

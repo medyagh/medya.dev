@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 import partytown from '@astrojs/partytown';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
@@ -9,10 +10,13 @@ export default defineConfig({
   redirects: {
     '/awards': {
       status: 301,
-      destination: '/achievements',
+      destination: '/achievements/',
     },
   },
   integrations: [
+    sitemap({
+      filter: (page) => !/\/awards\/?$/.test(new URL(page).pathname),
+    }),
     partytown({
       config: {
         forward: ['dataLayer.push'],

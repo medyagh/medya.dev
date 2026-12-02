@@ -19,11 +19,18 @@ function formatDate(date: Date): string {
 }
 ---
 
-<Layout title={post.data.title} description={post.data.description}>
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  publishedTime={post.data.pubDate.toISOString()}
+  noindex={post.data.draft}
+>
   <div class="container article-container">
     <a href={withBase('/blog')} class="back-link">← Back to Blog</a>
     {post.data.draft && <p class="draft-badge">Draft — not yet published</p>}
-    <p class="date">{formatDate(post.data.pubDate)}</p>
+    <p class="date">
+      <a href={withBase('/')}>Medya Ghazizadeh</a> · <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+    </p>
     <div class="prose">
       <Content />
     </div>

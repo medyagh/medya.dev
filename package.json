@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.22.1"
   },
   "scripts": {
     "dev": "astro dev",
@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@astrojs/partytown": "^2.1.7",
+    "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.1.4"
   }
 }

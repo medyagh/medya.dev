@@ -14,7 +14,10 @@ const featuredTalks = conferences.filter(t => getYoutubeId(t.Youtube) || t.Image
 const otherTalks = conferences.filter(t => !featuredTalks.includes(t));
 ---
 
-<Layout title="Talks & Media">
+<Layout
+  title="Kubernetes Talks & Conference Videos"
+  description="Watch Medya Ghazizadeh's Kubernetes and minikube talks, KubeCon presentations, technical videos, and open-source conference sessions."
+>
   <div class="container">
     <section class="cover-section">
       <div class="cover-banner">
