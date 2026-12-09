@@ -4,8 +4,9 @@
 <div class="consent-banner" id="consent-banner" hidden>
   <div class="consent-content">
     <p>
-      This site uses Google Analytics to understand how visitors find and use it. No data is sold or used for advertising.
-      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Learn more</a>
+      This site uses Google Analytics and Microsoft Clarity to understand how visitors find and use it. No data is sold or used for advertising.
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy</a>
+      and <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft privacy</a>.
     </p>
     <div class="consent-actions">
       <button type="button" class="btn btn-outline" id="consent-reject">Decline</button>
@@ -19,7 +20,10 @@
     const state = granted ? 'granted' : 'denied';
     try {
       localStorage.setItem('cookie-consent', state);
+      localStorage.setItem('clarity-consent', state);
     } catch (e) {}
+
+    if (granted) window.dispatchEvent(new Event('clarity-consent-granted'));
 
     (window as any).dataLayer = (window as any).dataLayer || [];
     (window as any).dataLayer.push(['consent', 'update', {
@@ -35,11 +39,13 @@
     if (!banner) return;
 
     let stored: string | null = null;
+    let clarityConsent: string | null = null;
     try {
       stored = localStorage.getItem('cookie-consent');
+      clarityConsent = localStorage.getItem('clarity-consent');
     } catch (e) {}
 
-    if (!stored) {
+    if (!stored || (stored === 'granted' && !clarityConsent)) {
       banner.hidden = false;
     }
 
