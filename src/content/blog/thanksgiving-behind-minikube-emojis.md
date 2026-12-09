@@ -36,11 +36,15 @@ The thinking behind the design is captured in a tongue-in-cheek Google design do
 
 A command-line tool can be useful without being joyless. If a few colorful symbols help someone feel more comfortable starting their first Kubernetes cluster, I think that's worth something.
 
+Rubén Baez added spinning emojis for "tasks that took a while" such as "Preparing Kubernetes ...", and they made so many users happy. I'll never forget Peter's reaction—how happy he was to see those emojis spinning!
+
 Not everyone was convinced about the icons. Anders F Björklund, for instance voted for monochrome icons at the time and pointed out that a tractor "🚜" wasn't necessarily an obvious symbol for “pulling images” in every language. 
 
 But looking back, Anders said, “in hindsight I actually like all the colors (especially with every company logo going boring…).”
 
 That little exchange captures something I love about open source: we can disagree about a tractor, learn from each other's perspectives, and still build something together that people remember years later.
+
+
 
 ## The lowercase m
 
