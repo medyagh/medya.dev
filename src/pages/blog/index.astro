@@ -12,6 +12,7 @@ function formatDate(date: Date): string {
 ---
 
 <Layout
+  pageType="CollectionPage"
   title="Kubernetes & AI Infrastructure Blog"
   description="Read Medya Ghazizadeh's writing on Kubernetes, AI infrastructure, open-source engineering, and the cloud-native community."
 >
@@ -26,7 +27,7 @@ function formatDate(date: Date): string {
     ) : (
       <div class="posts-grid">
         {posts.map((post) => (
-          <a href={withBase(`/blog/${post.id}`)} class="post-card glass-panel">
+          <a href={withBase(`/blog/${post.id}/`)} class="post-card glass-panel">
             <h2>{post.data.title}</h2>
             <p class="date">{formatDate(post.data.pubDate)}</p>
             <p class="description">{post.data.description}</p>

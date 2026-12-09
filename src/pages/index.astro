@@ -14,6 +14,8 @@ import { withBase } from '../utils/paths';
       <div class="cover-banner">
         <img
           src={withBase('/talk_pic.jpeg')}
+          width="1400"
+          height="350"
           alt="Medya speaking on stage at a developer conference"
           class="cover-image"
           fetchpriority="high"
@@ -21,7 +23,7 @@ import { withBase } from '../utils/paths';
         <div class="cover-gradient" aria-hidden="true"></div>
       </div>
       <div class="profile-row">
-        <img src={withBase('/profile_pic.jpeg')} alt="Medya Ghazizadeh" class="cover-avatar" />
+        <img src={withBase('/profile_pic.jpeg')} width="800" height="800" alt="Medya Ghazizadeh" class="cover-avatar" />
         <div class="cover-text">
           <h1 id="profile-name" class="text-gradient">Medya Ghazizadeh</h1>
           <p class="subtitle">Technical Lead / Manager</p>
@@ -51,23 +53,23 @@ import { withBase } from '../utils/paths';
 
       <div class="bio-section">
         <p>
-          10 years contributing to CNCF projects, with <a href={withBase('/achievements#award-cncf-contributor-card')}>7,500 contributions across 36 projects</a>.
+          10 years contributing to CNCF projects, with <a href={withBase('/achievements/#award-cncf-contributor-card')}>7,500 contributions across 36 projects</a>.
         </p>
         <p>
-          <a href={withBase('/achievements#award-kubernetes-top-contributor-2025')}>Top 4 Contributor</a> to Kubernetes in 2025, with ~9 years experience at Google in technical lead and managerial roles.
+          <a href={withBase('/achievements/#award-kubernetes-top-contributor-2025')}>Top 4 Contributor</a> to Kubernetes in 2025, with ~9 years experience at Google in technical lead and managerial roles.
         </p>
         <p>
-          Author/Maintainer of multiple popular <a href={withBase('/projects')}>open-source projects</a>, including minikube.
+          Author/Maintainer of multiple popular <a href={withBase('/projects/')}>open-source projects</a>, including minikube.
         </p>
         <p>
-          Speaker at 13+ internationally recognized <a href={withBase('/talks')}>conferences</a>, and recipient of multiple Google and Open Source <a href={withBase('/achievements')}>awards</a>.
+          Speaker at 13+ internationally recognized <a href={withBase('/talks/')}>conferences</a>, and recipient of multiple Google and Open Source <a href={withBase('/achievements/')}>awards</a>.
         </p>
       </div>
 
       <div class="action-buttons">
-        <a href={withBase('/achievements')} class="btn btn-primary">View Achievements</a>
-        <a href={withBase('/talks')} class="btn btn-outline">Watch Talks</a>
-        <a href={withBase('/projects')} class="btn btn-outline">Checkout Projects</a>
+        <a href={withBase('/achievements/')} class="btn btn-primary">View Achievements</a>
+        <a href={withBase('/talks/')} class="btn btn-outline">Watch Talks</a>
+        <a href={withBase('/projects/')} class="btn btn-outline">Checkout Projects</a>
       </div>
     </div>
   </div>

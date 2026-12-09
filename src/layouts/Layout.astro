@@ -11,6 +11,7 @@ interface Props {
 	compactHeader?: boolean;
 	publishedTime?: string;
 	noindex?: boolean;
+	pageType?: 'WebPage' | 'CollectionPage' | 'ContactPage';
 }
 
 const {
@@ -19,6 +20,7 @@ const {
 	compactHeader = false,
 	publishedTime,
 	noindex = false,
+	pageType,
 } = Astro.props;
 ---
 <!doctype html>
@@ -28,7 +30,7 @@ const {
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/png" href={withBase('/favicon.png')} />
 		<meta name="generator" content={Astro.generator} />
-		<Seo title={title} description={description} publishedTime={publishedTime} noindex={noindex} />
+		<Seo title={title} description={description} publishedTime={publishedTime} noindex={noindex} pageType={pageType} />
 
 		<!-- Google tag (gtag.js) -->
 		<script is:inline type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-9J245YFKM8"></script>

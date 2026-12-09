@@ -7,6 +7,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://medya.dev',
+  trailingSlash: 'always',
   redirects: {
     '/awards': {
       status: 301,
@@ -15,7 +16,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !/\/awards\/?$/.test(new URL(page).pathname),
+      filter: (page) => !/\/(?:awards|404(?:\.html)?)\/?$/.test(new URL(page).pathname),
     }),
     partytown({
       config: {

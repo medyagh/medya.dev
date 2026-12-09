@@ -6,13 +6,17 @@ interface Props {
   description: string;
   publishedTime?: string;
   noindex?: boolean;
+  pageType?: 'WebPage' | 'CollectionPage' | 'ContactPage';
 }
 
-const { title, description, publishedTime, noindex = false } = Astro.props;
+const { title, description, publishedTime, noindex = false, pageType = 'WebPage' } = Astro.props;
 if (!Astro.site) throw new Error('Configure Astro site before generating SEO metadata.');
 
 const homeUrl = new URL(withBase('/'), Astro.site).href;
-const canonicalUrl = new URL(`${Astro.url.pathname.replace(/\/+$/, '')}/`, Astro.site).href;
+const canonicalPath = Astro.url.pathname.endsWith('.html')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname.replace(/\/+$/, '')}/`;
+const canonicalUrl = new URL(canonicalPath, Astro.site).href;
 const isHome = canonicalUrl === homeUrl;
 const pageTitle = isHome
   ? 'Medya Ghazizadeh | Kubernetes Technical Lead'
@@ -23,6 +27,9 @@ const personId = `${homeUrl}#person`;
 const websiteId = `${homeUrl}#website`;
 const pageId = `${canonicalUrl}#webpage`;
 const articleId = `${canonicalUrl}#article`;
+// Verification tokens are public ownership proofs, not API credentials.
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION?.trim();
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -53,7 +60,7 @@ const structuredData = {
       inLanguage: 'en',
     },
     {
-      '@type': isHome ? 'ProfilePage' : 'WebPage',
+      '@type': isHome ? 'ProfilePage' : pageType,
       '@id': pageId,
       url: canonicalUrl,
       name: pageTitle,
@@ -73,6 +80,8 @@ const structuredData = {
       inLanguage: 'en',
       author: { '@id': personId, '@type': 'Person', name: 'Medya Ghazizadeh', url: homeUrl },
       mainEntityOfPage: { '@id': pageId },
+      publisher: { '@id': personId },
+      isPartOf: { '@id': websiteId },
     }] : []),
   ],
 };
@@ -81,7 +90,9 @@ const structuredData = {
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <meta name="author" content="Medya Ghazizadeh" />
-<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+{googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+{bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
 <link rel="canonical" href={canonicalUrl} />
 <link rel="sitemap" type="application/xml" href={withBase('/sitemap-index.xml')} />
 

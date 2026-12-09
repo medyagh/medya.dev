@@ -28,7 +28,7 @@ const countedPages = [
         return (
           <li>
             <a
-              href={withBase(path)}
+              href={withBase(`${path}/`)}
               class:list={['counted-link', { active: isCurrent }]}
               aria-current={isCurrent ? 'page' : undefined}
               aria-label={countLabel}
@@ -40,8 +40,8 @@ const countedPages = [
           </li>
         );
       })}
-      <li><a href={withBase('/blog')} class={currentPath.startsWith("blog") ? "active" : ""}>Blog</a></li>
-      <li><a href={withBase('/about')} class={currentPath.startsWith("about") ? "active" : ""}>Contact</a></li>
+      <li><a href={withBase('/blog/')} class={currentPath.startsWith("blog") ? "active" : ""}>Blog</a></li>
+      <li><a href={withBase('/about/')} class={currentPath.startsWith("about") ? "active" : ""}>Contact</a></li>
     </ul>
     <button
       type="button"

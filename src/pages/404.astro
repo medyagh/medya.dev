@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<Layout title="Page not found" description="This page could not be found. Explore Medya Ghazizadeh's projects, talks, and writing instead." noindex>
+  <div class="container">
+    <h1>Page not found</h1>
+    <p>The page may have moved, or the address may be incorrect.</p>
+    <p><a href={withBase('/')}>Return to the homepage</a> or <a href={withBase('/blog/')}>read the blog</a>.</p>
+  </div>
+</Layout>

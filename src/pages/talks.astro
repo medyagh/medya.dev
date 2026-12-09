@@ -15,6 +15,7 @@ const otherTalks = conferences.filter(t => !featuredTalks.includes(t));
 ---
 
 <Layout
+  pageType="CollectionPage"
   title="Kubernetes Talks & Conference Videos"
   description="Watch Medya Ghazizadeh's Kubernetes and minikube talks, KubeCon presentations, technical videos, and open-source conference sessions."
 >
@@ -23,12 +24,14 @@ const otherTalks = conferences.filter(t => !featuredTalks.includes(t));
       <div class="cover-banner">
         <img
           src={withBase('/talk_pic.jpeg')}
+          width="1400"
+          height="350"
           alt="Medya speaking on stage at a developer conference"
           class="cover-image"
         />
         <div class="cover-gradient"></div>
       </div>
-      <img src={withBase('/profile_pic.jpeg')} alt="Medya Ghazizadeh" class="cover-avatar" />
+      <img src={withBase('/profile_pic.jpeg')} width="800" height="800" alt="Medya Ghazizadeh" class="cover-avatar" />
       <div class="cover-text">
         <h1 class="text-gradient">Talks & Media</h1>
         <p class="subtitle">Public speaking, conference presentations, and technical videos.</p>

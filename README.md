@@ -72,6 +72,10 @@ If you prefer not to use Actions, you can build the site locally and push the st
 2. This creates a `dist/` folder containing your static HTML/CSS.
 3. You can use a tool like `gh-pages` to push the `dist/` folder to a `gh-pages` branch, or simply upload the contents of the `dist/` folder directly to your repository if you are using the docs folder approach.
 
+## Search indexing and SEO
+
+See [the SEO runbook](docs/seo.md) for Google Search Console, Bing/Yahoo submission, ownership verification, optional IndexNow, and content priorities.
+
 ## 🛠️ Local Development
 
 To run the site locally on your own machine:
@@ -81,7 +85,7 @@ To run the site locally on your own machine:
 npm install
 
 # Start the development server
-npm run dev
+npm run dev -- --background
 ```
 
 The site will be available at `http://localhost:4321`.
