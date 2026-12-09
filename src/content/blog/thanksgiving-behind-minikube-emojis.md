@@ -35,11 +35,9 @@ minikube was using emojis in its terminal output as early as 2016, when that was
 
 The thinking behind the design is captured in a tongue-in-cheek Google design doc titled **“minikube for millennials.”** by Thomas Strömberg, The emojis evolved over time, but the idea stayed the same: make minikube's output easier to follow, a little less intimidating, and a little more human.
 
-If you curious about the code minikube's [style package](https://github.com/kubernetes/minikube/blob/master/pkg/minikube/style/style.go)—because even a local Kubernetes cluster deserves a little style.
-
 A command-line tool can be useful without being joyless. If a few colorful symbols help someone feel more comfortable starting their first Kubernetes cluster, I think that's worth something.
 
-Not everyone was convinced about the icons. Anders F Björklund voted for monochrome icons at the time and pointed out that a tractor wasn't necessarily an obvious symbol for “pulling” in every language. That's a fair reminder that what feels intuitive to one person doesn't always translate to everyone else.
+Not everyone was convinced about the icons. Anders F Björklund, for instance voted for monochrome icons at the time and pointed out that a tractor "🚜" wasn't necessarily an obvious symbol for “pulling images” in every language. 
 
 But looking back, Anders said, “in hindsight I actually like all the colors (especially with every company logo going boring…).”
 
@@ -47,11 +45,11 @@ That little exchange captures something I love about open source: we can disagre
 
 ## The lowercase m
 
-For years, we insisted on writing **minikube** with a lowercase “m.” Partly because it's *mini*: we wanted it to feel approachable, not intimidating. But it was also a little reminder for ourselves to stay humble, no matter how big the project became.
+For years, we insisted on writing **minikube** with a lowercase “m.” Partly because it's *mini*: we wanted it to feel approachable, not intimidating. But it was also a little reminder for ourselves to stay humble, no matter how big the project became. so minikube is not just stylish but aslo humble !
 
 ## Behind every emoji, there are people
 
-The story behind those emojis is really a story about people: **more than 950 open-source contributors** I've had the privilege to lead, collaborate with, and learn from.
+The story behind those emojis is really a story about people: **more than 950 open-source contributors** I've had the privilege to lead, collaborate with, and learn from, people who dedicated time from their personal life to choose to work on this opens source project.
 
 When I think about minikube, I think about people like Jose Donizetti Brito Junior, Predrag Rogic, Jiaming Tang, Anders F Björklund, Sharif Elgamal, thomas strömberg, Yanshu Zhao, Tara Hernandez, Dan Lorenc, Sylvester Carolan, Nir Soffer, Bob Sira Sira, Rubén Baez, Divy Singhvi, Akihiro Suda, Aaron Prindle, and hundreds more who made minikube what it is today.
 
@@ -66,3 +64,8 @@ I'm endlessly grateful to every contributor who has given their time, care, and 
 The emojis might be what people recognize first. The people behind them are what I'm most thankful for.
 
 Happy Thanksgiving. 🦃🙏
+
+Medya.
+
+p.s
+If you curious about the actual go code behind the emjois checkout minikube's 's [style package](https://github.com/kubernetes/minikube/blob/master/pkg/minikube/style/style.go)
