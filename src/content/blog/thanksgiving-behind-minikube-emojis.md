@@ -6,10 +6,9 @@ draft: false
 ---
 
 # Behind minikube’s Emojis 🚜 🐳 🚀 & the Lower Case "m"
+I spoken in dozen conferences and never teared up, but after seven years leading and maintaining [minikube](https://minikube.sigs.k8s.io/) and helping ship more than 135 releases, I nearly teared up while putting together a slide for KubeCon North America 2026.
 
-After seven years leading and maintaining [minikube](https://minikube.sigs.k8s.io/) and helping ship more than 135 releases, I nearly teared up while putting together a slide for KubeCon North America 2026.
-
-It wasn't a slide about download numbers or a new feature. It was about the people who made all of this possible.
+It wasn't a slide about the features or techcnial but It was about the people who made all of this possible through all of these years.
 
 This Thanksgiving, I've been thinking about those people—and about the unlikely little detail that so many users remember first: the emojis.
 
