@@ -2,7 +2,7 @@
 title: "The Future of AI and Kubernetes"
 description: "My thoughts on how AI will shape the next decade of cloud-native infrastructure."
 pubDate: 2026-07-27
-draft: false
+draft: true
 ---
 
 # The Future of AI and Kubernetes
