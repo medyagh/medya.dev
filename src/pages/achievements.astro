@@ -30,10 +30,22 @@ import { withBase } from '../utils/paths';
             <div class="card-image-wrap">
               <img
                 src={withBase(achievement.image)}
+                data-full-src={achievement.imageFull ? withBase(achievement.imageFull) : undefined}
                 alt={achievement.imageAlt}
                 class:list={['card-image', { 'card-image-contained': achievement.imageFit === 'contain' }]}
                 loading="lazy"
               />
+              {achievement.gallery && (
+                <div class="gallery-images" hidden>
+                  {achievement.gallery.map((photo) => (
+                    <span
+                      data-thumbnail={withBase(photo.thumbnail)}
+                      data-full={withBase(photo.full)}
+                      data-alt={photo.alt}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
             {achievement.date && <p class="date">{achievement.date}</p>}
             <p class="description">{achievement.description}</p>
@@ -111,19 +123,73 @@ import { withBase } from '../utils/paths';
   const closeButton = dialog?.querySelector<HTMLButtonElement>('.dialog-close');
   const copyButton = dialog?.querySelector<HTMLButtonElement>('.copy-link');
   const copyStatus = dialog?.querySelector<HTMLElement>('.copy-status');
+  let galleryPhotos: { full: string; alt: string }[] = [];
+  let galleryIndex = 0;
+  let galleryImage: HTMLImageElement | null = null;
+  let galleryStatus: HTMLElement | null = null;
 
   if (dialog && content && closeButton && copyButton && copyStatus) {
+    const showGalleryPhoto = (index: number) => {
+      if (!galleryImage || galleryPhotos.length < 2) return;
+      galleryIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+      const photo = galleryPhotos[galleryIndex];
+      galleryImage.src = photo.full;
+      galleryImage.alt = photo.alt;
+      if (galleryStatus) galleryStatus.textContent = `${galleryIndex + 1} of ${galleryPhotos.length}`;
+    };
+
     const showFromUrl = () => {
       const id = window.location.hash.slice(1);
       const card = id.startsWith('award-') ? document.getElementById(id) : null;
       if (!card?.classList.contains('card')) {
         if (dialog.open) dialog.close();
+        galleryPhotos = [];
+        galleryImage = null;
+        galleryStatus = null;
         return;
       }
 
       const copy = card.cloneNode(true);
       if (!(copy instanceof HTMLElement)) return;
       copy.removeAttribute('id');
+      galleryPhotos = Array.from(copy.querySelectorAll<HTMLElement>('.gallery-images [data-full][data-alt]'))
+        .map((photo) => ({ full: photo.dataset.full, alt: photo.dataset.alt }))
+        .filter((photo): photo is { full: string; alt: string } => Boolean(photo.full && photo.alt));
+      galleryIndex = 0;
+      galleryImage = copy.querySelector<HTMLImageElement>('[data-full-src]');
+      if (galleryImage?.dataset.fullSrc) {
+        galleryImage.src = galleryImage.dataset.fullSrc;
+        galleryImage.loading = 'eager';
+        galleryImage.removeAttribute('data-full-src');
+      }
+
+      const galleryWrap = galleryImage?.closest('.card-image-wrap');
+      if (galleryWrap && galleryPhotos.length > 1) {
+        const controls = document.createElement('div');
+        controls.className = 'gallery-controls';
+
+        const previousButton = document.createElement('button');
+        previousButton.type = 'button';
+        previousButton.className = 'gallery-button';
+        previousButton.setAttribute('aria-label', 'Show previous photo');
+        previousButton.textContent = 'Previous';
+
+        galleryStatus = document.createElement('span');
+        galleryStatus.className = 'gallery-status';
+        galleryStatus.setAttribute('aria-live', 'polite');
+        galleryStatus.textContent = `1 of ${galleryPhotos.length}`;
+
+        const nextButton = document.createElement('button');
+        nextButton.type = 'button';
+        nextButton.className = 'gallery-button';
+        nextButton.setAttribute('aria-label', 'Show next photo');
+        nextButton.textContent = 'Next';
+
+        previousButton.addEventListener('click', () => showGalleryPhoto(galleryIndex - 1));
+        nextButton.addEventListener('click', () => showGalleryPhoto(galleryIndex + 1));
+        controls.append(previousButton, galleryStatus, nextButton);
+        galleryWrap.after(controls);
+      }
       const titleLink = copy.querySelector<HTMLAnchorElement>('.card-title-link');
       if (titleLink) titleLink.replaceWith(document.createTextNode(titleLink.textContent ?? ''));
       content.replaceChildren(copy);
@@ -146,6 +212,16 @@ import { withBase } from '../utils/paths';
     });
 
     closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('keydown', (event) => {
+      if (!dialog.open || galleryPhotos.length < 2 || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showGalleryPhoto(galleryIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showGalleryPhoto(galleryIndex + 1);
+      }
+    });
     dialog.addEventListener('click', (event) => {
       if (event.target !== dialog) return;
       const bounds = dialog.getBoundingClientRect();
@@ -409,6 +485,46 @@ import { withBase } from '../utils/paths';
     max-height: 45vh;
     object-fit: contain;
     background: var(--bg-color);
+  }
+
+  .dialog-content .card-image-wrap {
+    margin-bottom: 0.75rem;
+  }
+
+  :global(.gallery-controls) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  :global(.gallery-button) {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :global(.gallery-button:hover) {
+    border-color: var(--accent-color);
+    color: var(--accent-hover);
+  }
+
+  :global(.gallery-button:focus-visible) {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+  }
+
+  :global(.gallery-status) {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
   }
 
   .dialog-content .evidence-images {

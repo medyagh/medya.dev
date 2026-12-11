@@ -3,10 +3,23 @@ import data from './parsed_excel.json';
 export const featuredAchievements = [
   {
     id: 'kubernetes-contributor-award-2026',
-    title: '2026 Contributor Award',
+    title: 'Kubernetes Contributor Award 2026',
     organization: 'Kubernetes',
-    image: '/kubernetes-contributor-award-2026-handshake.jpg',
-    imageAlt: 'Medya Ghazizadeh receiving the 2026 Kubernetes Contributor Award at the Maintainers Summit',
+    gallery: [
+      {
+        thumbnail: '/kubecon-2026-award-cropped-small.webp',
+        full: '/kubecon-2026-award-cropped.webp',
+        alt: 'Medya Ghazizadeh receives a Kubernetes contributor award at KubeCon North America 2026',
+      },
+      {
+        thumbnail: '/kubecon-2026-award-group-small.webp',
+        full: '/kubecon-2026-award-group.webp',
+        alt: 'Kubernetes contributors pose together after receiving awards at KubeCon North America 2026',
+      },
+    ],
+    image: '/kubecon-2026-award-cropped-small.webp',
+    imageFull: '/kubecon-2026-award-cropped.webp',
+    imageAlt: 'Medya Ghazizadeh receives a Kubernetes contributor award at KubeCon North America 2026',
     date: 'KubeCon NA 2026 Maintainers Summit',
     description: 'Recognized for more than seven years of leading the Minikube project (SIG Cluster Lifecycle).',
     link: 'https://www.kubernetes.dev/community/awards/2026/#cluster-lifecycle',
