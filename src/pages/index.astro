@@ -13,7 +13,9 @@ import { withBase } from '../utils/paths';
     <section class="cover-section" aria-labelledby="profile-name">
       <div class="cover-banner">
         <img
-          src={withBase('/talk_pic.jpeg')}
+          src={withBase('/talk-pic-1400.webp')}
+          srcset={`${withBase('/talk-pic-800.webp')} 800w, ${withBase('/talk-pic-1400.webp')} 1400w`}
+          sizes="(min-width: 1100px) 1100px, 100vw"
           width="1400"
           height="350"
           alt="Medya speaking on stage at a developer conference"
@@ -23,7 +25,7 @@ import { withBase } from '../utils/paths';
         <div class="cover-gradient" aria-hidden="true"></div>
       </div>
       <div class="profile-row">
-        <img src={withBase('/profile_pic.jpeg')} width="800" height="800" alt="Medya Ghazizadeh" class="cover-avatar" />
+        <img src={withBase('/profile-pic-320.webp')} width="320" height="320" alt="Medya Ghazizadeh" class="cover-avatar" />
         <div class="cover-text">
           <h1 id="profile-name" class="text-gradient">Medya Ghazizadeh</h1>
           <p class="subtitle">Technical Lead / Manager</p>

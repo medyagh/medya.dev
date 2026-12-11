@@ -6,6 +6,7 @@
       "Conference": "KubeCon NA 2026 (Salt Lake City, Utah)",
       "Youtube": "https://www.youtube.com/watch?v=GJZ-__Lti48",
       "Image": "/kubecon-na-2026-10-years-of-minikube.jpg",
+      "ImageThumbnail": "/kubecon-na-2026-10-years-of-minikube-small.webp",
       "Talk Link": "https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1289720",
       "Conf Link": "https://kccncna2026.sched.com/",
       "Slides": "https://sessionize.com/download/ipdatnep~KPcnBdf3UipSZANEfr1Y92.pdf~2026_10-years-of-minikube-and-the-future-of-millions-of-users_final.pdf"
@@ -130,6 +131,7 @@
       "Images": [
         {
           "src": "/kubernetes-contributors-leaderboard.png",
+          "thumbnail": "/kubernetes-contributors-leaderboard-small.webp",
           "alt": "Contributors leaderboard showing Medya Ghazizadeh ranked fourth with 5,606 contributions"
         }
       ]
@@ -152,7 +154,8 @@
       "Description": "\"Best of Open Source Software Awards of 2021\": minikube was one of 28 projects selected, highlighted for running Kubernetes locally across platforms.",
       "Date": "2021-10-18 00:00:00",
       "Link": "https://www.infoworld.com/article/2270295/the-best-open-source-software-of-2021.html",
-      "Image": "/infoworld-bossie-2021.jpg"
+      "Image": "/infoworld-bossie-2021.jpg",
+      "ImageThumbnail": "/infoworld-bossie-2021-small.webp"
     },
     {
       "Id": "minikube-lead-maintainer",
@@ -164,6 +167,7 @@
       "Images": [
         {
           "src": "/minikube-commits-graph.png",
+          "thumbnail": "/minikube-commits-graph-small.webp",
           "alt": "GitHub contributors graph showing medyagh ranked first with 5,284 commits"
         }
       ],
@@ -179,6 +183,7 @@
       "Images": [
         {
           "src": "/codersrank-score-2026.png",
+          "thumbnail": "/codersrank-score-2026-small.webp",
           "alt": "CodersRank score of 153.7 and overall rank in the top 5%"
         }
       ]

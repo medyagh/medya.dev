@@ -61,7 +61,8 @@ import { withBase } from '../utils/paths';
             {award.Image && (
               <div class="card-image-wrap">
                 <img
-                  src={withBase(award.Image)}
+                  src={withBase(award.ImageThumbnail ?? award.Image)}
+                  data-full-src={award.ImageThumbnail ? withBase(award.Image) : undefined}
                   alt={award.ImageAlt ?? `${award.Name} badge`}
                   class:list={['card-image', { 'card-image-contain': award.ImageFit === 'contain' }]}
                   loading="lazy"
@@ -72,7 +73,7 @@ import { withBase } from '../utils/paths';
             {award.Images && (
               <div class="evidence-images">
                 {award.Images.map((image) => (
-                  <img src={withBase(image.src)} alt={image.alt} loading="lazy" />
+                  <img src={withBase(image.thumbnail ?? image.src)} data-full-src={image.thumbnail ? withBase(image.src) : undefined} alt={image.alt} loading="lazy" />
                 ))}
               </div>
               
@@ -156,12 +157,13 @@ import { withBase } from '../utils/paths';
         .map((photo) => ({ full: photo.dataset.full, alt: photo.dataset.alt }))
         .filter((photo): photo is { full: string; alt: string } => Boolean(photo.full && photo.alt));
       galleryIndex = 0;
-      galleryImage = copy.querySelector<HTMLImageElement>('[data-full-src]');
-      if (galleryImage?.dataset.fullSrc) {
-        galleryImage.src = galleryImage.dataset.fullSrc;
-        galleryImage.loading = 'eager';
-        galleryImage.removeAttribute('data-full-src');
-      }
+      galleryImage = copy.querySelector<HTMLImageElement>('.card-image[data-full-src]');
+      copy.querySelectorAll<HTMLImageElement>('img[data-full-src]').forEach((image) => {
+        if (!image.dataset.fullSrc) return;
+        image.src = image.dataset.fullSrc;
+        image.loading = 'eager';
+        image.removeAttribute('data-full-src');
+      });
 
       const galleryWrap = galleryImage?.closest('.card-image-wrap');
       if (galleryWrap && galleryPhotos.length > 1) {

@@ -15,7 +15,7 @@ This Thanksgiving, I've been thinking about those people—and about the unlikel
 Watch the clip below for a story I share about Jose Donizetti Brito Junior, one of minikube's passionate contributors. It's just one of many stories that make this community special.
 
 <figure>
-  <video controls playsinline preload="none" width="1920" height="1080" poster="../../videos/minikube-all-emojis.png" aria-label="KubeCon NA 2026: the people behind minikube’s emojis" aria-describedby="minikube-video-caption">
+  <video controls playsinline preload="none" width="1920" height="1080" poster="../../videos/minikube-all-emojis-small.webp" aria-label="KubeCon NA 2026: the people behind minikube’s emojis" aria-describedby="minikube-video-caption">
     <source src="../../videos/kubecon26_thanksgiving_all_of_minikube_emojis.mp4" type="video/mp4">
     Your browser does not support embedded video. <a href="../../videos/kubecon26_thanksgiving_all_of_minikube_emojis.mp4">Watch or download the KubeCon clip</a>.
   </video>
