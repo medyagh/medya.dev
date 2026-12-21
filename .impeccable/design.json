@@ -36,10 +36,6 @@
         "role": "neutral",
         "displayName": "Night Card"
       },
-      "night-border": {
-        "role": "neutral",
-        "displayName": "Night Border"
-      },
       "mist-text": {
         "role": "neutral",
         "displayName": "Mist Text"
@@ -59,6 +55,14 @@
       "teal-badge": {
         "role": "neutral",
         "displayName": "Teal Badge"
+      },
+      "night-glow": {
+        "role": "neutral",
+        "displayName": "Night Glow"
+      },
+      "sky-mist": {
+        "role": "primary",
+        "displayName": "Sky Mist"
       }
     },
     "typographyMeta": {
@@ -196,7 +200,7 @@
       "refersTo": "contact-card",
       "description": "Dark spotlight for the primary action on /about/.",
       "html": "<div class=\"ds-contact\"><h2>Email</h2><p class=\"ds-contact-addr\">name@example.com</p><a class=\"ds-contact-btn\" href=\"#\">Send email</a></div>",
-      "css": ".ds-contact{background:radial-gradient(at 100% 0,#183a54,transparent 75%),#101d30;border:1px solid #243952;border-radius:24px;padding:2.5rem;color:#f8fafc;box-shadow:0 20px 45px -24px rgba(15,23,42,.4)}.ds-contact h2{font-size:2rem;letter-spacing:-.035em;margin:0 0 .5rem}.ds-contact-addr{font-size:1.75rem;font-weight:500;margin:1.25rem 0 1.5rem}.ds-contact-btn{display:inline-flex;align-items:center;min-height:48px;padding:.75rem 1rem;border-radius:8px;background:#e0f2fe;color:#0c4a6e;font-weight:600;text-decoration:none}.ds-contact-btn:hover{background:#fff}.ds-contact-btn:focus-visible{outline:3px solid #7dd3fc;outline-offset:5px}"
+      "css": ".ds-contact{background:radial-gradient(at 100% 0,#183a54,transparent 75%),#101d30;border-radius:24px;padding:2.5rem;color:#f8fafc;box-shadow:0 20px 45px -24px rgba(15,23,42,.4)}.ds-contact h2{font-size:2rem;letter-spacing:-.035em;margin:0 0 .5rem}.ds-contact-addr{font-size:1.75rem;font-weight:500;margin:1.25rem 0 1.5rem}.ds-contact-btn{display:inline-flex;align-items:center;min-height:48px;padding:.75rem 1rem;border-radius:8px;background:#e0f2fe;color:#0c4a6e;font-weight:600;text-decoration:none}.ds-contact-btn:hover{background:#fff}.ds-contact-btn:focus-visible{outline:3px solid #7dd3fc;outline-offset:5px}"
     }
   ],
   "narrative": {

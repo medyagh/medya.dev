@@ -11,11 +11,12 @@ colors:
   signal-blue-deep: "#075985"
   teal-badge: "#0f766e"
   night-card: "#101d30"
-  night-border: "#243952"
+  night-glow: "#183a54"
   mist-text: "#b8c9db"
   sky-wash: "#e0f2fe"
   deep-sea: "#0c4a6e"
   sky-focus: "#7dd3fc"
+  sky-mist: "#bae6fd"
 typography:
   display:
     fontFamily: "Inter, system-ui, -apple-system, sans-serif"
@@ -151,10 +152,12 @@ A cool slate neutral scale with one blue accent; dark navy appears only on the c
 - **Teal Badge** (`teal-badge`): only the "Google Award" category badges on `/achievements/`.
 
 ### Contact card (local palette, `/about/` only)
-- **Night Card** (`night-card`) with a soft radial glow toward the top right; **Night Border**
-  (`night-border`) edge; **Mist Text** (`mist-text`) for supporting copy.
+- **Night Card** (`night-card`) with a soft **Night Glow** (`night-glow`) radial gradient toward
+  the top right; no border, the shadow carries the elevation. **Mist Text** (`mist-text`) for
+  supporting copy (role line, intro, "Also on").
 - **Sky Wash** (`sky-wash`) fill with **Deep Sea** (`deep-sea`) text for the email button;
-  **Sky Focus** (`sky-focus`) for focus rings on dark.
+  **Sky Focus** (`sky-focus`) for focus rings and text selection on dark; **Sky Mist**
+  (`sky-mist`) for the email address hover and copy feedback.
 
 ### Named Rules
 **The One Signal Rule.** Signal Blue is the only accent. Don't introduce a second hue for
@@ -249,9 +252,11 @@ bar); avatars are circles with a 4px page-colored ring. Badges and count chips a
 
 ### Contact Card (signature)
 The `/about/` card is the one dark surface: Night Card fill with a radial glow, 24px
-corners, 2.5rem padding, the email address set large (up to 1.75rem), a Sky Wash email
-button with a ghost copy button beside it, and a grid of ghost social buttons (48–56px
-tall) below a hairline divider.
+corners, 2.5rem padding, no border. Top to bottom: avatar with name and role line; the
+"Say hello." heading and one intro line; the email address set large (up to 1.75rem); a Sky
+Wash **Email me** button with a ghost **Copy email** button; a full-width ghost **Connect on
+LinkedIn** button (the second primary route); then, below a hairline, a quiet "Also on"
+line with Twitter and GitHub as text links. Two primary routes, never more.
 
 ### Footer
 - One quiet row on every page above a Hairline rule: "© year Medya Ghazizadeh" on the left;

@@ -136,6 +136,7 @@ h2 {
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.5rem;
+  border: 2px solid transparent; /* same height as .btn-outline */
   border-radius: 8px;
   font-weight: 600;
   transition: all var(--transition-smooth);

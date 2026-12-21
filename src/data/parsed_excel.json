@@ -161,8 +161,8 @@
       "Id": "minikube-lead-maintainer",
       "Name": "Top Contributor & Lead Maintainer — minikube",
       "Entity": "Github",
-      "Description": "Led minikube for 7 years, contributed 5.2k commits, and released 135 versions.",
-      "Date": "2019 - June 2026",
+      "Description": "Has led minikube for 7 years, contributed 5.2k commits, and released 135 versions (as of June 2026).",
+      "Date": "2019 - Present",
       "Link": "https://github.com/kubernetes/minikube/graphs/contributors?from=1%2F1%2F2019&to=6%2F30%2F2026",
       "Images": [
         {

@@ -13,10 +13,15 @@ export default defineConfig({
       status: 301,
       destination: '/achievements/',
     },
+    // The nav says "Contact", so people guess /contact/; the page lives at /about/.
+    '/contact': {
+      status: 301,
+      destination: '/about/',
+    },
   },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(?:awards|404(?:\.html)?)\/?$/.test(new URL(page).pathname),
+      filter: (page) => !/\/(?:awards|contact|404(?:\.html)?)\/?$/.test(new URL(page).pathname),
     }),
     partytown({
       config: {

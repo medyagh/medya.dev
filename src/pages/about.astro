@@ -2,8 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import { withBase } from '../utils/paths';
 
-const socialLinks = [
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/medyagh/', icon: 'linkedin' },
+// LinkedIn is a primary contact route (see PRODUCT.md); the others are secondary.
+const linkedInUrl = 'https://www.linkedin.com/in/medyagh/';
+const otherProfiles = [
   { name: 'Twitter', href: 'https://x.com/medya_dev', icon: 'twitter' },
   { name: 'GitHub', href: 'https://github.com/medyagh', icon: 'github' },
 ];
@@ -18,12 +19,15 @@ const socialLinks = [
     <section class="email-card" aria-labelledby="email-heading">
       <div class="profile">
         <img src={withBase('/profile-pic-96.webp')} alt="" width="48" height="48" class="profile-photo" />
-        <p class="profile-name">Medya Ghazizadeh</p>
+        <div>
+          <p class="profile-name">Medya Ghazizadeh</p>
+          <p class="profile-role">Technical Lead / Manager</p>
+        </div>
       </div>
 
       <div class="email-details">
         <h1 id="email-heading">Say hello.</h1>
-        <p class="email-description">A great place to start is a simple email.</p>
+        <p class="email-description">Email is the best way to reach me, whether it's about a role, a talk, or open source.</p>
         <p class="email-address">
           <span id="email-fallback">medya [at] medya.dev</span>
           <a id="email-address" hidden></a>
@@ -45,30 +49,33 @@ const socialLinks = [
           </button>
         </div>
         <p class="email-feedback" id="email-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" class="linkedin-button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.77 1.2-1.77 2.44v4.73H9.54V9.2h2.83v1.3h.04c.4-.75 1.36-1.54 2.8-1.54 2.99 0 3.54 1.97 3.54 4.53v5.26Z" />
+          </svg>
+          Connect on LinkedIn
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
       </div>
 
-      <nav class="social-nav" aria-label="Social media">
+      <nav class="social-nav" aria-label="Other profiles">
+        <p class="social-intro">Also on</p>
         <ul class="social-links">
-          {socialLinks.map(({ name, href, icon }) => (
+          {otherProfiles.map(({ name, href, icon }) => (
             <li>
               <a href={href} target="_blank" rel="noopener noreferrer" class="social-link">
-                {icon === 'linkedin' && (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.77 1.2-1.77 2.44v4.73H9.54V9.2h2.83v1.3h.04c.4-.75 1.36-1.54 2.8-1.54 2.99 0 3.54 1.97 3.54 4.53v5.26Z" />
-                  </svg>
-                )}
                 {icon === 'twitter' && (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M23.95 4.57a10 10 0 0 1-2.82.77 4.94 4.94 0 0 0 2.16-2.72 9.99 9.99 0 0 1-3.13 1.2 4.92 4.92 0 0 0-8.38 4.48A13.98 13.98 0 0 1 1.64 3.15a4.92 4.92 0 0 0 1.52 6.57 4.9 4.9 0 0 1-2.23-.62v.06a4.93 4.93 0 0 0 3.95 4.83 4.94 4.94 0 0 1-2.22.08 4.93 4.93 0 0 0 4.6 3.42A9.88 9.88 0 0 1 0 19.53a13.94 13.94 0 0 0 7.55 2.21c9.06 0 14.01-7.5 14.01-14.01 0-.21 0-.42-.02-.63a10 10 0 0 0 2.46-2.55Z" />
                   </svg>
                 )}
                 {icon === 'github' && (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.58 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
                   </svg>
                 )}
                 {name}
-                <span class="sr-only">(opens in a new tab)</span>
+                <span class="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           ))}
@@ -94,9 +101,10 @@ const socialLinks = [
 
     // Preserve the email encoding and provide a readable no-JavaScript fallback.
     const email = atob('bWVkeWFAbWVkeWEuZGV2');
-    emailAddress.href = `mailto:${email}`;
+    const mailto = `mailto:${email}?subject=${encodeURIComponent('Hello from medya.dev')}`;
+    emailAddress.href = mailto;
     emailAddress.textContent = email;
-    emailButton.href = `mailto:${email}`;
+    emailButton.href = mailto;
     emailAddress.hidden = false;
     emailFallback.hidden = true;
     emailActions.removeAttribute('data-pending');
@@ -140,13 +148,18 @@ const socialLinks = [
     padding-top: 1rem;
   }
 
+  /* Dark spotlight card. Elevation comes from the shadow alone (no hairline border). */
   .email-card {
     padding: 2.5rem;
-    border: 1px solid #243952;
     border-radius: 24px;
     background: radial-gradient(ellipse at top right, #183a54, transparent 75%), #101d30;
     color: #f8fafc;
     box-shadow: 0 20px 45px -24px #0f172a66;
+  }
+
+  .email-card ::selection {
+    background: #7dd3fc;
+    color: #0c4a6e;
   }
 
   .profile {
@@ -167,10 +180,17 @@ const socialLinks = [
   .profile-name {
     font-size: 1rem;
     font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .profile-role {
+    color: #b8c9db;
+    font-size: 0.875rem;
+    line-height: 1.4;
   }
 
   .email-details {
-    padding-top: 1.75rem;
+    padding-top: 2rem;
   }
 
   h1 {
@@ -180,6 +200,7 @@ const socialLinks = [
   }
 
   .email-description {
+    max-width: 42ch;
     color: #b8c9db;
     font-size: 1rem;
   }
@@ -217,7 +238,7 @@ const socialLinks = [
 
   .email-button,
   .copy-button,
-  .social-link {
+  .linkedin-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -235,7 +256,7 @@ const socialLinks = [
 
   .email-button svg,
   .copy-button svg,
-  .social-link svg {
+  .linkedin-button svg {
     flex-shrink: 0;
   }
 
@@ -251,7 +272,7 @@ const socialLinks = [
   }
 
   .copy-button,
-  .social-link {
+  .linkedin-button {
     border-color: #ffffff40;
     background: transparent;
     color: #f1f5f9;
@@ -261,34 +282,60 @@ const socialLinks = [
     min-width: 150px;
   }
 
+  .linkedin-button {
+    width: 100%;
+  }
+
   .copy-button:hover,
-  .social-link:hover {
+  .linkedin-button:hover {
     border-color: #ffffff80;
     background: #ffffff0d;
     color: #ffffff;
   }
 
+  /* Reserved line for copy feedback; also separates the email group from LinkedIn. */
   .email-feedback {
-    min-height: 2.75rem;
+    min-height: 2.25rem;
     padding-top: 0.5rem;
     color: #bae6fd;
     font-size: 0.875rem;
   }
 
   .social-nav {
-    padding-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.25rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
     border-top: 1px solid #ffffff24;
   }
 
+  .social-intro {
+    color: #b8c9db;
+    font-size: 0.875rem;
+  }
+
   .social-links {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
   }
 
   .social-link {
-    width: 100%;
-    min-height: 56px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    color: #e2e8f0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-underline-offset: 0.25em;
+  }
+
+  .social-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
   }
 
   a:focus-visible,
@@ -297,16 +344,9 @@ const socialLinks = [
     outline-offset: 5px;
   }
 
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+  .social-link:focus-visible {
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 
   @media (max-width: 480px) {
@@ -321,16 +361,6 @@ const socialLinks = [
     .email-button,
     .copy-button {
       flex: 1 1 100%;
-    }
-
-    .social-link {
-      padding: 0.75rem;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .social-links {
-      grid-template-columns: 1fr;
     }
   }
 
