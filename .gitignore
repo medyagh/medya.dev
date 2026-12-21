@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 PRODUCT.md
 docs/seo.md
+
+# Claude Code per-machine settings (Impeccable hook lives here)
+.claude/settings.local.json

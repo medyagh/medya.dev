@@ -76,7 +76,7 @@ If you prefer not to use Actions, you can build the site locally and push the st
 
 See [the SEO runbook](docs/seo.md) for Google Search Console, Bing/Yahoo submission, ownership verification, optional IndexNow, and content priorities.
 
-After `npm run build`, run `npm run check:seo` to check sitemap, canonical, and internal-link consistency for `/talks/`, `/blog/`, and `/projects/`. The deployment workflow runs this check automatically; it cannot detect live hosting problems or guarantee indexing.
+After `npm run build`, run `npm run check:seo` to check sitemap, canonical, and internal-link consistency, share images on every page, the RSS feed, and the talks page's video data and click-to-load embeds. The deployment workflow runs this check automatically; it cannot detect live hosting problems or guarantee indexing.
 
 ## 🛠️ Local Development
 

@@ -1,0 +1,1 @@
+../../.github/agents/impeccable-asset-producer.agent.md

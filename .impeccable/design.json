@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T02:52:42+00:00",
+  "title": "Design System: medya.dev",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink"
+      },
+      "slate-text": {
+        "role": "neutral",
+        "displayName": "Slate Text"
+      },
+      "cloud-bg": {
+        "role": "neutral",
+        "displayName": "Cloud"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline"
+      },
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue"
+      },
+      "signal-blue-deep": {
+        "role": "primary",
+        "displayName": "Signal Blue Deep"
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card"
+      },
+      "night-border": {
+        "role": "neutral",
+        "displayName": "Night Border"
+      },
+      "mist-text": {
+        "role": "neutral",
+        "displayName": "Mist Text"
+      },
+      "sky-wash": {
+        "role": "primary",
+        "displayName": "Sky Wash"
+      },
+      "deep-sea": {
+        "role": "primary",
+        "displayName": "Deep Sea"
+      },
+      "sky-focus": {
+        "role": "primary",
+        "displayName": "Sky Focus"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1s, with gradient text."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and list H3s."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text."
+      },
+      "body-long": {
+        "displayName": "Body Long",
+        "purpose": "Blog prose, 760px measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Meta lines, badges, nav, stat labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-rest",
+        "value": "0 4px 30px rgba(0, 0, 0, 0.05)",
+        "purpose": "Default glass panel."
+      },
+      {
+        "name": "hover-lift",
+        "value": "0 20px 40px rgba(0, 0, 0, 0.1)",
+        "purpose": "Cards on hover, with translateY(-3px to -5px)."
+      },
+      {
+        "name": "button-lift",
+        "value": "0 10px 20px rgba(0, 0, 0, 0.1)",
+        "purpose": "Buttons on hover, with translateY(-2px)."
+      },
+      {
+        "name": "floating-menu",
+        "value": "0 20px 40px rgba(0, 0, 0, 0.15)",
+        "purpose": "Mobile nav dropdown."
+      },
+      {
+        "name": "dialog",
+        "value": "0 24px 80px rgba(15, 23, 42, 0.28)",
+        "purpose": "Achievement detail dialog."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-smooth",
+        "value": "0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Lift, shadow, and layout state changes."
+      },
+      {
+        "name": "transition-fast",
+        "value": "0.2s ease",
+        "purpose": "Link color changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "talks-grid",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call to action.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">View Achievements</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1.5rem;border-radius:8px;font-weight:600;background:var(--text-primary,#0f172a);color:#fff;text-decoration:none;transition:all .3s cubic-bezier(.4,0,.2,1)}.ds-btn-primary:hover,.ds-btn-primary:focus-visible{background:var(--accent-color,#0284c7);transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.1)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary navigation actions.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Watch Talks</a>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1.5rem;border-radius:8px;font-weight:600;background:transparent;border:2px solid var(--border-color,#e2e8f0);color:var(--text-primary,#0f172a);text-decoration:none;transition:all .3s cubic-bezier(.4,0,.2,1)}.ds-btn-outline:hover,.ds-btn-outline:focus-visible{border-color:var(--text-primary,#0f172a);transform:translateY(-2px)}"
+    },
+    {
+      "name": "Glass Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Default container for achievements, projects, talks.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-badge\">2025</span><h3>Top 4 CNCF Contributor</h3><p>Evidence and context go here.</p></article>",
+      "css": ".ds-card{background:rgba(255,255,255,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.5);box-shadow:0 4px 30px rgba(0,0,0,.05);border-radius:16px;padding:2rem;transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s cubic-bezier(.4,0,.2,1)}.ds-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.1)}.ds-card h3{font-size:1.25rem;margin:.75rem 0 .5rem;color:#0f172a}.ds-card p{color:#475569;font-size:.95rem;line-height:1.6}.ds-badge{background:#0f172a;color:#fff;padding:.25rem .75rem;border-radius:20px;font-size:.75rem;font-weight:600}"
+    },
+    {
+      "name": "Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Year or category tag.",
+      "html": "<span class=\"ds-badge\">2025</span> <span class=\"ds-badge ds-badge-tech\">Go</span>",
+      "css": ".ds-badge{display:inline-block;background:#0f172a;color:#fff;padding:.25rem .75rem;border-radius:20px;font-size:.75rem;font-weight:600;white-space:nowrap}.ds-badge-tech{background:#0284c7}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Floating frosted pill nav.",
+      "html": "<nav class=\"ds-nav\"><strong>Medya</strong><a href=\"#\" class=\"active\">Achievements</a><a href=\"#\">Talks</a><a href=\"#\">Blog</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:2rem;height:60px;padding:0 1.5rem;border-radius:30px;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.5);box-shadow:0 4px 30px rgba(0,0,0,.05)}.ds-nav strong{margin-right:auto;font-size:1.25rem;letter-spacing:-.5px;color:#0f172a}.ds-nav a{position:relative;padding:.5rem 0;color:#475569;font-weight:500;font-size:.95rem;text-decoration:none}.ds-nav a:hover,.ds-nav a.active{color:#0f172a}.ds-nav a.active::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:2px;border-radius:2px;background:#0284c7}"
+    },
+    {
+      "name": "Contact Card",
+      "kind": "custom",
+      "refersTo": "contact-card",
+      "description": "Dark spotlight for the primary action on /about/.",
+      "html": "<div class=\"ds-contact\"><h2>Email</h2><p class=\"ds-contact-addr\">name@example.com</p><a class=\"ds-contact-btn\" href=\"#\">Send email</a></div>",
+      "css": ".ds-contact{background:radial-gradient(at 100% 0,#183a54,transparent 75%),#101d30;border:1px solid #243952;border-radius:24px;padding:2.5rem;color:#f8fafc;box-shadow:0 20px 45px -24px rgba(15,23,42,.4)}.ds-contact h2{font-size:2rem;letter-spacing:-.035em;margin:0 0 .5rem}.ds-contact-addr{font-size:1.75rem;font-weight:500;margin:1.25rem 0 1.5rem}.ds-contact-btn{display:inline-flex;align-items:center;min-height:48px;padding:.75rem 1rem;border-radius:8px;background:#e0f2fe;color:#0c4a6e;font-weight:600;text-decoration:none}.ds-contact-btn:hover{background:#fff}.ds-contact-btn:focus-visible{outline:3px solid #7dd3fc;outline-offset:5px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Dossier",
+    "overview": "The site is a well-kept file on a senior engineer: calm, light, and organized so a talent hunter can check the evidence in seconds. Ink-dark headings on a cool near-white page carry the weight; a single signal blue marks what is clickable or important. Surfaces are pale, lightly frosted panels that sit just above a faint dot grid, so the content, not the chrome, is what you notice.\n\nDensity is moderate: generous section spacing (5rem), cards with 2rem of padding, and one centered 1100px column. Photography (the stage banner and round portrait) is the only strong image; everything else is type, numbers, and evidence thumbnails. The owner's binding commitment is **minimal, elegant, and useful**: anything added must help a talent hunter assess Medya or get in touch.\n\nThe one deliberate contrast is the contact card on `/about/`: a deep night-blue panel that makes the primary action (email, then LinkedIn) the darkest, most focused thing on that page.",
+    "keyCharacteristics": [
+      "Light, cool, single-accent palette (ink, slate, signal blue)",
+      "Inter throughout, bold tight headings, relaxed body text",
+      "Frosted pale panels with soft, low shadows",
+      "Rounded but not bubbly: 8px controls, 16px cards, pill navigation",
+      "Evidence (numbers, photos, links) over decoration"
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Signal Blue is the only accent. Don't introduce a second hue for emphasis; use weight, size, or Ink instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The Night Is for Contact Rule",
+        "body": "The dark navy palette exists to spotlight the primary action. Don't reuse it as a general dark section style.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Inter only. Contrast comes from weight and size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lift on Intent Rule",
+        "body": "Surfaces rest flat and quiet; elevation grows only on hover or focus. Transitions use `0.3s cubic-bezier(0.4, 0, 0.2, 1)` (0.2s ease for color).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep Signal Blue the only accent and use it for actions and key numbers.",
+      "Do use the shared `.glass-panel`, `.btn-primary` / `.btn-outline`, and `.container`",
+      "Do keep hover feedback to the existing lift-and-shadow (≤5px, 0.3s easing).",
+      "Do respect `prefers-reduced-motion`, as the contact page already does.",
+      "Do keep photography real and evidential (stage, awards, portraits), served as"
+    ],
+    "donts": [
+      "Don't add a second typeface or a second accent hue.",
+      "Don't spread gradient text beyond page H1s; it's an incumbent signature, not a",
+      "Don't reuse the night-blue contact palette for other sections.",
+      "Don't add decoration (extra glows, illustrations, animated backgrounds) that doesn't"
+    ]
+  }
+}

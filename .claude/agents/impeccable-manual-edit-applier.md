@@ -1,0 +1,1 @@
+../../.github/agents/impeccable-manual-edit-applier.agent.md
