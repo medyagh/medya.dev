@@ -25,7 +25,15 @@ import { withBase } from '../utils/paths';
         <div class="cover-gradient" aria-hidden="true"></div>
       </div>
       <div class="profile-row">
-        <img src={withBase('/profile-pic-320.webp')} width="320" height="320" alt="Medya Ghazizadeh" class="cover-avatar" />
+        <img
+          src={withBase('/profile-pic-176.webp')}
+          srcset={`${withBase('/profile-pic-176.webp')} 176w, ${withBase('/profile-pic-320.webp')} 320w`}
+          sizes="88px"
+          width="320"
+          height="320"
+          alt="Medya Ghazizadeh"
+          class="cover-avatar"
+        />
         <div class="cover-text">
           <h1 id="profile-name" class="text-gradient">Medya Ghazizadeh</h1>
           <p class="subtitle">Technical Lead / Manager</p>
@@ -69,9 +77,11 @@ import { withBase } from '../utils/paths';
       </div>
 
       <div class="action-buttons">
-        <a href={withBase('/achievements/')} class="btn btn-primary">View Achievements</a>
-        <a href={withBase('/talks/')} class="btn btn-outline">Watch Talks</a>
-        <a href={withBase('/projects/')} class="btn btn-outline">Checkout Projects</a>
+        <a href={withBase('/about/')} class="btn btn-primary">Get in touch</a>
+        <a href="https://www.linkedin.com/in/medyagh/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+          LinkedIn ↗<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a href={withBase('/achievements/')} class="btn btn-outline">View achievements</a>
       </div>
     </div>
   </div>

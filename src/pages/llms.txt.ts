@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
     const id = link.match(/(?:youtu\.be\/|[?&]v=|\/embed\/)([\w-]{11})/)?.[1];
     return id ? `https://www.youtube.com/watch?v=${id}` : link;
   };
-  const recordedTalks = conferences.filter((talk) => talk.Youtube).slice(0, 6);
+  const recordedTalks = conferences.flatMap((talk) => (talk.Youtube ? [{ ...talk, Youtube: talk.Youtube }] : [])).slice(0, 6);
   const projects = topRepos.slice(0, 8);
 
   const lines = [

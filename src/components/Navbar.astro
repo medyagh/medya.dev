@@ -40,8 +40,8 @@ const countedPages = [
           </li>
         );
       })}
-      <li><a href={withBase('/blog/')} class={currentPath.startsWith("blog") ? "active" : ""}>Blog</a></li>
-      <li><a href={withBase('/about/')} class={currentPath.startsWith("about") ? "active" : ""}>Contact</a></li>
+      <li><a href={withBase('/blog/')} class={currentPath.startsWith("blog") ? "active" : ""} aria-current={currentPath.startsWith("blog") ? "page" : undefined}>Blog</a></li>
+      <li><a href={withBase('/about/')} class={currentPath.startsWith("about") ? "active" : ""} aria-current={currentPath.startsWith("about") ? "page" : undefined}>Contact</a></li>
     </ul>
     <button
       type="button"

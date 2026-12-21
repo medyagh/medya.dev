@@ -21,8 +21,14 @@ astro dev --background
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 The site runs at http://localhost:4321/.
 
+After `npm install`, `npm update`, or `npm audit fix`, restart the dev server (`astro dev stop`,
+then `astro dev --background`). A running server keeps the old packages loaded and can fail
+with errors like `Cannot find module 'virtual:astro:logger'`, which break pages that read
+content collections (the blog, RSS, llms.txt).
+
 | Task | Command |
 |---|---|
+| Type-check | `npm run check` (`astro check`; CI runs it before every deploy) |
 | Build | `npm run build` (outputs `dist/`, never edit or commit it) |
 | SEO checks | `npm run check:seo` (run after a build) |
 | Preview the production build | `npx astro preview` |
@@ -37,11 +43,11 @@ Node 22 or newer (`engines` in `package.json`; CI uses Node 22).
 | Blog posts | `src/content/blog/*.md`; schema in `src/content.config.ts` |
 | Talks, publications, GitHub repos, external and internal awards | `src/data/parsed_excel.json`, read through `src/data/talks.ts`, `projects.ts`, `achievements.ts` |
 | Featured achievements (award photos, contributor card) | hand-written in `src/data/achievements.ts` (`featuredAchievements`) |
-| Shared shell and metadata | `src/layouts/Layout.astro`, `src/components/Seo.astro` |
+| Shared shell and metadata | `src/layouts/Layout.astro`, `src/components/Seo.astro`, `Navbar.astro`, `Footer.astro`, `ConsentBanner.astro` |
 | Global styles and tokens | `src/styles/global.css` (CSS custom properties) |
 | Static assets | `public/` (served from `/`) |
 | RSS feed | `src/pages/rss.xml.ts` |
-| robots.txt | `src/pages/robots.txt.ts` |
+| robots.txt, llms.txt | `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` |
 | SEO runbook | `docs/seo.md` |
 | Raw source photos | `matterial/` (gitignored; never reference from the site) |
 
@@ -70,6 +76,10 @@ Node 22 or newer (`engines` in `package.json`; CI uses Node 22).
   meaningful `alt`, and `loading="lazy"` when it's below the fold. `cwebp`, `magick`,
   and `sips` are available locally.
 - Embeds load on click, not on page load (see the YouTube facade in `talks.astro`).
+- Fonts are self-hosted (`@fontsource-variable/inter`). Don't add Google Fonts or other
+  render-blocking third-party CSS.
+- Keep text at WCAG AA contrast. Use `--accent-color` for links; don't lighten it.
+- Grid tracks use `minmax(0, 1fr)` so long titles can't cause sideways scrolling on phones.
 - Analytics (Google Analytics via Partytown, Microsoft Clarity) only run after consent from
   `ConsentBanner.astro`. Don't add trackers or bypass consent.
 
@@ -107,7 +117,7 @@ canonical versions. Don't "fix" them in code.
 
 ## Definition of done
 
-1. `npm run build` and `npm run check:seo` pass.
+1. `npm run check`, `npm run build`, and `npm run check:seo` pass.
 2. For visual changes, look at the page in the dev server at desktop and mobile widths.
 3. For new or changed public URLs, follow the sitemap steps above.
 4. Report what you verified locally and what still needs checking after deploy.

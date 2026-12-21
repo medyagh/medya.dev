@@ -27,7 +27,7 @@
       "Youtube": "https://youtu.be/QTAijBeS5ys?si=OOyxOXnKkhiq-b1N",
       "Talk Link": "https://kccncna2023.sched.com/event/1R2rH/minikube-project-update-medya-ghazizadeh-google",
       "Conf Link": "https://kccncna2023.sched.com/",
-      "Slides": "https://static.sched.com/hosted_files/kccncna2023/1a/minikube%20project%20update%20KubeCon%20NA%20Chicago-%20Nov%202023%20.pdf"
+      "Slides": "https://hosted-files.sched.co/kccncna2023/1a/minikube%20project%20update%20KubeCon%20NA%20Chicago-%20Nov%202023%20.pdf"
     },
     {
       "Title": "Minikube from CLI to GUI! ",
@@ -72,7 +72,7 @@
       "Youtube": "https://youtu.be/3giynG20f3I",
       "Talk Link": "https://kccncna19.sched.com/event/UahA/minikube-thomas-stromberg-medya-ghazizadeh-google",
       "Conf Link": "https://kccncna19.sched.com/",
-      "Slides": "https://static.sched.com/hosted_files/kccncna19/dd/draft.pdf"
+      "Slides": "https://hosted-files.sched.co/kccncna19/dd/draft.pdf"
     },
     {
       "Title": "Dancing with Helm, Skaffold and Minikube!",
@@ -115,7 +115,7 @@
       "Date": "2015-10-01 00:00:00",
       "Conference": "Oracle OpenWorld 2015",
       "Youtube": "https://www.youtube.com/watch?v=9WoORvPp918",
-      "Talk Link": "https://events.rainfocus.com/oow15/catalog/oracle.jsp?search=%22Oracle%20WebLogic%20Server%20and%20Chef:%20a%20Recipe%20for%20Success%22&search.event=openworldEvent",
+      "Talk Link": "https://web.archive.org/web/20190923131025/https://events.rainfocus.com/oow15/catalog/oracle.jsp?search=%22Oracle%20WebLogic%20Server%20and%20Chef:%20a%20Recipe%20for%20Success%22&search.event=openworldEvent",
       "Conf Link": null,
       "Slides": null
     }

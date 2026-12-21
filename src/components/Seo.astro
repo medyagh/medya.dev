@@ -113,7 +113,7 @@ const structuredData = {
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
 {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
 {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
-<link rel="canonical" href={canonicalUrl} />
+{!noindex && <link rel="canonical" href={canonicalUrl} />}
 <link rel="sitemap" type="application/xml" href={withBase('/sitemap-index.xml')} />
 <link rel="alternate" type="application/rss+xml" title="Medya Ghazizadeh's blog" href={feedUrl} />
 
@@ -121,7 +121,7 @@ const structuredData = {
 <meta property="og:site_name" content="Medya Ghazizadeh" />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonicalUrl} />
+{!noindex && <meta property="og:url" content={canonicalUrl} />}
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:alt" content={imageAlt} />
 {!image && <meta property="og:image:width" content="1200" />}

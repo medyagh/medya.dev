@@ -1,12 +1,13 @@
 ---
 ---
 
-<div class="consent-banner" id="consent-banner" hidden>
+<div class="consent-banner" id="consent-banner" role="region" aria-label="Cookie consent" hidden>
   <div class="consent-content">
     <p>
-      This site uses Google Analytics and Microsoft Clarity to understand how visitors find and use it. No data is sold or used for advertising.
-      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy</a>
-      and <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft privacy</a>.
+      This site uses Google Analytics and Microsoft Clarity to understand how visitors find and use it. No data is sold or used for advertising.{' '}
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy</a>{' '}
+      and{' '}
+      <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft privacy</a>.
     </p>
     <div class="consent-actions">
       <button type="button" class="btn btn-outline" id="consent-reject">Decline</button>
@@ -57,6 +58,15 @@
     document.getElementById('consent-reject')?.addEventListener('click', () => {
       updateConsent(false);
       banner.hidden = true;
+    });
+
+    // "Cookie settings" links (e.g. in the footer) reopen the banner so visitors can change their choice.
+    document.addEventListener('click', (event) => {
+      const opener = (event.target as Element | null)?.closest('[data-consent-open]');
+      if (!opener) return;
+      event.preventDefault();
+      banner.hidden = false;
+      banner.querySelector<HTMLButtonElement>('#consent-accept')?.focus();
     });
   }
 
@@ -121,5 +131,11 @@
   .consent-actions .btn {
     padding: 0.6rem 1.25rem;
     font-size: 0.9rem;
+  }
+
+  .consent-content a {
+    color: var(--accent-color);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
 </style>

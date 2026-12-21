@@ -1,0 +1,78 @@
+---
+import { withBase } from '../utils/paths';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-name">© {year} Medya Ghazizadeh</p>
+    <nav aria-label="Contact and site links">
+      <ul class="footer-links">
+        <li><a href={withBase('/about/')}>Contact</a></li>
+        <li>
+          <a href="https://www.linkedin.com/in/medyagh/" target="_blank" rel="noopener noreferrer">
+            LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/medyagh" target="_blank" rel="noopener noreferrer">
+            GitHub<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+        <li><a href={withBase('/rss.xml')}>RSS</a></li>
+        <li><button type="button" class="footer-button" data-consent-open>Cookie settings</button></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border-color);
+    padding-block: 2rem 2.5rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .footer-links a,
+  .footer-button {
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .footer-links a:hover,
+  .footer-button:hover {
+    color: var(--text-primary);
+  }
+
+  .footer-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .footer-links a:focus-visible,
+  .footer-button:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+</style>

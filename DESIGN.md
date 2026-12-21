@@ -7,8 +7,9 @@ colors:
   cloud-bg: "#f8fafc"
   paper: "#ffffff"
   hairline: "#e2e8f0"
-  signal-blue: "#0284c7"
-  signal-blue-deep: "#0369a1"
+  signal-blue: "#0369a1"
+  signal-blue-deep: "#075985"
+  teal-badge: "#0f766e"
   night-card: "#101d30"
   night-border: "#243952"
   mist-text: "#b8c9db"
@@ -138,6 +139,7 @@ A cool slate neutral scale with one blue accent; dark navy appears only on the c
 ### Primary
 - **Signal Blue** (`signal-blue`): links, active nav underline, stat values, tech badges,
   primary-button hover, focus outlines. It marks "this matters" or "you can act here".
+  Chosen to pass WCAG AA for small text (5.9:1 on white); don't lighten it.
 - **Signal Blue Deep** (`signal-blue-deep`): link hover only.
 
 ### Neutral
@@ -145,7 +147,8 @@ A cool slate neutral scale with one blue accent; dark navy appears only on the c
 - **Slate Text** (`slate-text`): body copy, subtitles, meta lines, inactive nav links.
 - **Cloud** (`cloud-bg`): page background, under a 1px dot grid every 40px drawn in Hairline.
 - **Paper** (`paper`): solid surfaces (mobile menu, text on dark fills).
-- **Hairline** (`hairline`): borders, dividers, outline-button stroke, nav count chips.
+- **Hairline** (`hairline`): borders, dividers, outline-button stroke, nav count chips, footer rule.
+- **Teal Badge** (`teal-badge`): only the "Google Award" category badges on `/achievements/`.
 
 ### Contact card (local palette, `/about/` only)
 - **Night Card** (`night-card`) with a soft radial glow toward the top right; **Night Border**
@@ -163,7 +166,8 @@ action. Don't reuse it as a general dark section style.
 ## Typography
 
 **Display Font:** Inter (with system-ui, -apple-system, sans-serif)
-**Body Font:** Inter (same stack, weights 300–700 loaded from Google Fonts)
+**Body Font:** Inter Variable, self-hosted via `@fontsource-variable/inter` and preloaded,
+with a metric-matched Arial fallback (`Inter Fallback`) so text doesn't shift while it loads
 
 **Character:** One neutral, highly legible family. Hierarchy comes from weight (700 vs
 400/500) and size, never from a second typeface.
@@ -249,6 +253,11 @@ corners, 2.5rem padding, the email address set large (up to 1.75rem), a Sky Wash
 button with a ghost copy button beside it, and a grid of ghost social buttons (48–56px
 tall) below a hairline divider.
 
+### Footer
+- One quiet row on every page above a Hairline rule: "© year Medya Ghazizadeh" on the left;
+  Contact, LinkedIn, GitHub, RSS, and Cookie settings on the right (0.875rem, Slate Text,
+  hover to Ink). It keeps the two primary actions (contact, LinkedIn) one tap away everywhere.
+
 ### Video Facade (talks)
 YouTube talks show a 16:9 thumbnail with a dark rounded play badge (68×48, turns red on
 hover/focus); the player loads only on click.
@@ -261,6 +270,7 @@ hover/focus); the player loads only on click.
   primitives before writing new ones.
 - **Do** keep hover feedback to the existing lift-and-shadow (≤5px, 0.3s easing).
 - **Do** respect `prefers-reduced-motion`, as the contact page already does.
+- **Do** keep text contrast at WCAG AA (4.5:1 for body-size text), including links and badges.
 - **Do** keep photography real and evidential (stage, awards, portraits), served as
   `-small.webp` thumbnails with full-size on click.
 
