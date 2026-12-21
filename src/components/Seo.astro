@@ -5,11 +5,27 @@ interface Props {
   title: string;
   description: string;
   publishedTime?: string;
+  modifiedTime?: string;
+  /** Site-relative path to a share image; defaults to the 1200x630 site card. */
+  image?: string;
+  imageAlt?: string;
   noindex?: boolean;
   pageType?: 'WebPage' | 'CollectionPage' | 'ContactPage';
+  /** Extra schema.org nodes appended to the page's @graph. */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description, publishedTime, noindex = false, pageType = 'WebPage' } = Astro.props;
+const {
+  title,
+  description,
+  publishedTime,
+  modifiedTime,
+  image,
+  imageAlt: customImageAlt,
+  noindex = false,
+  pageType = 'WebPage',
+  schema = [],
+} = Astro.props;
 if (!Astro.site) throw new Error('Configure Astro site before generating SEO metadata.');
 
 const homeUrl = new URL(withBase('/'), Astro.site).href;
@@ -21,8 +37,9 @@ const isHome = canonicalUrl === homeUrl;
 const pageTitle = isHome
   ? 'Medya Ghazizadeh | Kubernetes Technical Lead'
   : `${title} | Medya Ghazizadeh`;
-const imageUrl = new URL(withBase('/talk_pic.jpeg'), Astro.site).href;
-const imageAlt = 'Medya Ghazizadeh speaking at a developer conference';
+const imageUrl = new URL(withBase(image ?? '/og-card.jpg'), Astro.site).href;
+const imageAlt = customImageAlt ?? (image ? title : 'Medya Ghazizadeh, Kubernetes Technical Lead and minikube maintainer');
+const feedUrl = new URL(withBase('/rss.xml'), Astro.site).href;
 const personId = `${homeUrl}#person`;
 const websiteId = `${homeUrl}#website`;
 const pageId = `${canonicalUrl}#webpage`;
@@ -77,12 +94,15 @@ const structuredData = {
       headline: title,
       description,
       datePublished: publishedTime,
+      dateModified: modifiedTime ?? publishedTime,
+      image: imageUrl,
       inLanguage: 'en',
       author: { '@id': personId, '@type': 'Person', name: 'Medya Ghazizadeh', url: homeUrl },
       mainEntityOfPage: { '@id': pageId },
       publisher: { '@id': personId },
       isPartOf: { '@id': websiteId },
     }] : []),
+    ...schema,
   ],
 };
 ---
@@ -95,6 +115,7 @@ const structuredData = {
 {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
 <link rel="canonical" href={canonicalUrl} />
 <link rel="sitemap" type="application/xml" href={withBase('/sitemap-index.xml')} />
+<link rel="alternate" type="application/rss+xml" title="Medya Ghazizadeh's blog" href={feedUrl} />
 
 <meta property="og:type" content={publishedTime ? 'article' : 'website'} />
 <meta property="og:site_name" content="Medya Ghazizadeh" />
@@ -103,9 +124,10 @@ const structuredData = {
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:alt" content={imageAlt} />
-<meta property="og:image:width" content="1400" />
-<meta property="og:image:height" content="350" />
+{!image && <meta property="og:image:width" content="1200" />}
+{!image && <meta property="og:image:height" content="630" />}
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{publishedTime && <meta property="article:modified_time" content={modifiedTime ?? publishedTime} />}
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:creator" content="@medya_dev" />

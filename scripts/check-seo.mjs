@@ -45,6 +45,25 @@ for (const location of sitemapUrls) {
   }
 }
 
+for (const location of sitemapUrls) {
+  const { pathname } = new URL(location);
+  const html = await readOutput(join(pathname.slice(1), 'index.html'));
+  const image = html.match(/<meta\b[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i)?.[1];
+  assert.ok(image, `${location} must have an og:image`);
+  assert.equal(new URL(image).origin, site.origin, `${location} og:image must be on ${site.origin}`);
+  await readOutput(new URL(image).pathname.slice(1)).catch(() => assert.fail(`${location} og:image file is missing: ${image}`));
+}
+
+const feed = await readOutput('rss.xml');
+const blogPosts = sitemapUrls.filter((url) => /^\/blog\/[^/]+\/$/.test(new URL(url).pathname));
+for (const post of blogPosts) {
+  assert.ok(feed.includes(`<link>${post}</link>`), `rss.xml must list ${post}`);
+}
+
+const talks = await readOutput('talks/index.html');
+assert.match(talks, /"@type":"VideoObject"/, 'talks page must include VideoObject structured data');
+assert.doesNotMatch(talks, /<iframe\b/i, 'talks page must not load YouTube iframes before a click');
+
 const robots = await readOutput('robots.txt');
 assert.ok(robots.includes(`Sitemap: ${new URL('/sitemap-index.xml', site).href}`), 'robots.txt must advertise the sitemap index');
-console.log('SEO checks passed for /talks/, /blog/, and /projects/.');
+console.log('SEO checks passed: sitemap, canonicals, share images, RSS feed, and talk videos.');

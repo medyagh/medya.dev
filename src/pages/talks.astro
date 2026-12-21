@@ -12,12 +12,33 @@ function getYoutubeId(url) {
 // Separate talks with videos or fallback images to feature them
 const featuredTalks = conferences.filter(t => getYoutubeId(t.Youtube) || t.Image).slice(0, 4); // Featured ones
 const otherTalks = conferences.filter(t => !featuredTalks.includes(t));
+
+const youtubeThumbnail = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const talkDate = (talk) => talk.Date && String(talk.Date).substring(0, 10);
+
+// VideoObject data so Google can show the featured talks as video results.
+const videoSchema = featuredTalks.flatMap((talk) => {
+  const videoId = getYoutubeId(talk.Youtube);
+  if (!videoId) return [];
+  return [{
+    '@type': 'VideoObject',
+    '@id': `https://www.youtube.com/watch?v=${videoId}`,
+    name: talk.Title.trim(),
+    description: `${talk.Title.trim()}: a talk by Medya Ghazizadeh at ${talk.Conference}.`,
+    thumbnailUrl: youtubeThumbnail(videoId),
+    uploadDate: talkDate(talk),
+    embedUrl: `https://www.youtube.com/embed/${videoId}`,
+    url: `https://www.youtube.com/watch?v=${videoId}`,
+    actor: { '@id': new URL(withBase('/'), Astro.site).href + '#person' },
+  }];
+});
 ---
 
 <Layout
   pageType="CollectionPage"
   title="Kubernetes Talks & Conference Videos"
   description="Watch Medya Ghazizadeh's Kubernetes and minikube talks, KubeCon presentations, technical videos, and open-source conference sessions."
+  schema={videoSchema}
 >
   <div class="container">
     <section class="cover-section">
@@ -49,13 +70,23 @@ const otherTalks = conferences.filter(t => !featuredTalks.includes(t));
             <div class="video-card glass-panel">
               <div class="video-wrapper">
                 {videoId ? (
-                  <iframe 
-                    src={`https://www.youtube.com/embed/${videoId}`} 
-                    title={talk.Title}
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                  </iframe>
+                  <a
+                    class="yt-facade"
+                    href={`https://www.youtube.com/watch?v=${videoId}`}
+                    data-video-id={videoId}
+                    data-title={talk.Title.trim()}
+                    aria-label={`Play video: ${talk.Title.trim()}`}
+                  >
+                    <img
+                      src={talk.ImageThumbnail ? withBase(talk.ImageThumbnail) : youtubeThumbnail(videoId)}
+                      alt={`${talk.Title.trim()}, ${talk.Conference}`}
+                      class="video-placeholder-img"
+                      width="480"
+                      height="270"
+                      loading="lazy"
+                    />
+                    <span class="yt-play" aria-hidden="true"></span>
+                  </a>
                 ) : (
                   <img
                     src={withBase(talk.ImageThumbnail ?? talk.Image)}
@@ -67,7 +98,7 @@ const otherTalks = conferences.filter(t => !featuredTalks.includes(t));
               </div>
               <div class="video-info">
                 <h3>{talk.Title}</h3>
-                <p class="meta">{talk.Conference} • {talk.Date && String(talk.Date).substring(0, 10)}</p>
+                <p class="meta">{talk.Conference} • {talkDate(talk)}</p>
                 <div class="links">
                   {talk['Talk Link'] && <a href={talk['Talk Link']} target="_blank" class="link-btn">Event Info ↗</a>}
                   {talk.Slides && <a href={talk.Slides} target="_blank" class="link-btn">Slides ↗</a>}
@@ -110,6 +141,24 @@ const otherTalks = conferences.filter(t => !featuredTalks.includes(t));
     </section>
   </div>
 </Layout>
+
+<script>
+  // Load the YouTube player only when someone clicks play, so the page does not
+  // download roughly 1 MB of YouTube scripts per video on every visit.
+  document.querySelectorAll<HTMLAnchorElement>('.yt-facade').forEach((facade) => {
+    facade.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${facade.dataset.videoId}?autoplay=1`;
+      iframe.title = facade.dataset.title ?? 'YouTube video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      facade.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
+</script>
 
 <style>
   .cover-section {
@@ -237,6 +286,50 @@ const otherTalks = conferences.filter(t => !featuredTalks.includes(t));
   .video-placeholder-img {
     object-fit: cover;
     display: block;
+  }
+
+  .video-wrapper iframe {
+    border: 0;
+  }
+
+  .yt-facade {
+    position: absolute;
+    inset: 0;
+    display: block;
+    cursor: pointer;
+  }
+
+  .yt-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 68px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+    border-radius: 14px;
+    background: rgba(15, 15, 15, 0.8);
+    transition: background-color var(--transition-smooth);
+  }
+
+  .yt-play::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-35%, -50%);
+    border-style: solid;
+    border-width: 11px 0 11px 19px;
+    border-color: transparent transparent transparent #fff;
+  }
+
+  .yt-facade:hover .yt-play,
+  .yt-facade:focus-visible .yt-play {
+    background: #f00;
+  }
+
+  .yt-facade:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: -3px;
   }
 
   .video-info {

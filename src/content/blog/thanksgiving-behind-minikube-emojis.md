@@ -2,6 +2,8 @@
 title: "Behind minikube's Emojis 🚜 🐳 🚀"
 description: "A Thanksgiving reflection on minikube's memorable emojis, the 950+ contributors behind the project, and the community that made it what it is."
 pubDate: 2026-11-26
+image: "/videos/minikube-all-emojis.png"
+imageAlt: "A slide showing all of minikube's emojis"
 draft: false
 ---
 
